@@ -1,0 +1,11 @@
+one:
+  email: customer_one@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(Customer, 'TestPassword123!') %>
+  name: Test Customer One
+  shipping_address: 123 Main Street, Winnipeg
+
+two:
+  email: customer_two@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(Customer, 'TestPassword123!') %>
+  name: Test Customer Two
+  shipping_address: 456 Portage Avenue, Winnipeg

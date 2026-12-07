@@ -1,13 +1,23 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  customer_name: MyString
-  email: MyString
-  shipping_address: MyText
-  total: 9.99
+  customer: one
+  customer_name: Test Customer One
+  email: customer_one@example.com
+  shipping_address: 123 Main Street, Winnipeg
+  province: MB
+  subtotal: 100.00
+  gst_amount: 5.00
+  pst_amount: 7.00
+  hst_amount: 0.00
+  total: 112.00
 
 two:
-  customer_name: MyString
-  email: MyString
-  shipping_address: MyText
-  total: 9.99
+  customer: two
+  customer_name: Test Customer Two
+  email: customer_two@example.com
+  shipping_address: 456 Portage Avenue, Winnipeg
+  province: MB
+  subtotal: 50.00
+  gst_amount: 2.50
+  pst_amount: 3.50
+  hst_amount: 0.00
+  total: 56.00

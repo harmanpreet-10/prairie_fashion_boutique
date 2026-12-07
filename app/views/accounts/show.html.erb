@@ -1,0 +1,70 @@
+<main class="store-container">
+  <section class="account-card">
+    <h1>My Account</h1>
+
+    <p>
+      Manage your personal details and saved shipping address.
+    </p>
+
+    <% if @customer.errors.any? %>
+      <div class="account-errors" role="alert">
+        <h2>Please correct the following:</h2>
+
+        <ul>
+          <% @customer.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="account-field">
+      <strong>Email Address</strong>
+      <p><%= @customer.email %></p>
+    </div>
+
+    <%= form_with model: @customer,
+                  url: account_path,
+                  method: :patch,
+                  data: { turbo: false } do |f| %>
+
+      <div class="account-field">
+        <%= f.label :name, "Full Name" %>
+
+        <%= f.text_field :name,
+                         required: true,
+                         maxlength: 100,
+                         autocomplete: "name" %>
+      </div>
+
+      <div class="account-field">
+        <%= f.label :shipping_address, "Shipping Address" %>
+
+        <%= f.text_area :shipping_address,
+                        rows: 4,
+                        required: true,
+                        maxlength: 500,
+                        autocomplete: "street-address" %>
+      </div>
+
+      <div class="account-field">
+        <%= f.label :province_id, "Province or Territory" %>
+
+        <%= f.collection_select :province_id,
+                                @provinces,
+                                :id,
+                                :name,
+                                { prompt: "Select your province" },
+                                { required: true } %>
+      </div>
+
+      <%= f.submit "Save Shipping Information",
+                   class: "account-button" %>
+
+    <% end %>
+
+    <p>
+      <%= link_to "Continue Shopping", root_path %>
+    </p>
+  </section>
+</main>

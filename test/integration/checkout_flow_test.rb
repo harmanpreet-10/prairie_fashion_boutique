@@ -1,8 +1,12 @@
-
 require "test_helper"
 
 class CheckoutFlowTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
   setup do
+    @customer = customers(:one)
+    sign_in @customer
+
     @category = Category.create!(
       name: "Test Fashion Category",
       description: "Products used for checkout testing"
@@ -41,7 +45,6 @@ class CheckoutFlowTest < ActionDispatch::IntegrationTest
         post orders_path, params: {
           order: {
             customer_name: "Test Customer",
-            email: "test@example.com",
             shipping_address: "123 Test Street, Winnipeg",
             province: "MB"
           }
@@ -49,9 +52,11 @@ class CheckoutFlowTest < ActionDispatch::IntegrationTest
       end
     end
 
-    order = Order.order(:id).last
+    order = @customer.orders.order(created_at: :desc).first
 
     assert_redirected_to order_path(order)
+    assert_equal @customer.id, order.customer_id
+    assert_equal @customer.email, order.email
     assert_equal "MB", order.province
     assert_equal BigDecimal("200.00"), order.subtotal
     assert_equal BigDecimal("10.00"), order.gst_amount
@@ -72,17 +77,20 @@ class CheckoutFlowTest < ActionDispatch::IntegrationTest
       quantity: 1
     }
 
-    post orders_path, params: {
-      order: {
-        customer_name: "Test Customer",
-        email: "test@example.com",
-        shipping_address: "123 Test Street, Halifax",
-        province: "NS"
+    assert_difference "Order.count", 1 do
+      post orders_path, params: {
+        order: {
+          customer_name: "Test Customer",
+          shipping_address: "123 Test Street, Halifax",
+          province: "NS"
+        }
       }
-    }
+    end
 
-    order = Order.order(:id).last
+    order = @customer.orders.order(created_at: :desc).first
 
+    assert_redirected_to order_path(order)
+    assert_equal @customer.id, order.customer_id
     assert_equal "NS", order.province
     assert_equal BigDecimal("0"), order.gst_amount
     assert_equal BigDecimal("0"), order.pst_amount
@@ -100,7 +108,6 @@ class CheckoutFlowTest < ActionDispatch::IntegrationTest
       post orders_path, params: {
         order: {
           customer_name: "",
-          email: "invalid-email",
           shipping_address: "",
           province: "MB"
         }
@@ -123,7 +130,6 @@ class CheckoutFlowTest < ActionDispatch::IntegrationTest
       post orders_path, params: {
         order: {
           customer_name: "Test Customer",
-          email: "test@example.com",
           shipping_address: "123 Test Street",
           province: "MB"
         }
@@ -132,5 +138,29 @@ class CheckoutFlowTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
     assert_equal 1, @product.reload.stock_quantity
+  end
+
+  test "checkout uses authenticated customer email" do
+    post add_cart_path, params: {
+      product_id: @product.id,
+      quantity: 1
+    }
+
+    assert_difference "Order.count", 1 do
+      post orders_path, params: {
+        order: {
+          customer_name: "Test Customer",
+          email: "another@example.com",
+          shipping_address: "123 Test Street, Winnipeg",
+          province: "MB"
+        }
+      }
+    end
+
+    order = @customer.orders.order(created_at: :desc).first
+
+    assert_redirected_to order_path(order)
+    assert_equal @customer.email, order.email
+    assert_equal @customer.id, order.customer_id
   end
 end

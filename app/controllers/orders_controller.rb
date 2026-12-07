@@ -1,8 +1,14 @@
-
 class OrdersController < ApplicationController
   class CheckoutError < StandardError; end
 
+  before_action :authenticate_customer!
   before_action :load_cart_items, only: %i[new create]
+
+  def index
+    @orders = current_customer.orders
+                              .includes(order_items: :product)
+                              .order(created_at: :desc)
+  end
 
   def new
     if @cart_items.empty?
@@ -10,7 +16,13 @@ class OrdersController < ApplicationController
       return
     end
 
-    @order = Order.new(province: "MB")
+    @order = current_customer.orders.build(
+      customer_name: current_customer.name,
+      email: current_customer.email,
+      shipping_address: current_customer.shipping_address,
+      province: current_customer.province&.code || "MB"
+    )
+
     calculate_totals
   end
 
@@ -20,7 +32,9 @@ class OrdersController < ApplicationController
       return
     end
 
-    @order = Order.new(order_params)
+    @order = current_customer.orders.build(order_params)
+    @order.email = current_customer.email
+
     calculate_totals
 
     unless @order.valid?
@@ -70,7 +84,8 @@ class OrdersController < ApplicationController
       session[:cart] = {}
 
       redirect_to order_path(@order),
-                  notice: "Your order was placed successfully!"
+                  notice: "Your order was placed successfully!",
+                  status: :see_other
 
     rescue CheckoutError,
            ActiveRecord::RecordInvalid,
@@ -84,9 +99,9 @@ class OrdersController < ApplicationController
   end
 
   def show
-    @order = Order.includes(
-      order_items: :product
-    ).find(params[:id])
+    @order = current_customer.orders
+                             .includes(order_items: :product)
+                             .find(params[:id])
   end
 
   private
@@ -94,7 +109,6 @@ class OrdersController < ApplicationController
   def order_params
     params.require(:order).permit(
       :customer_name,
-      :email,
       :shipping_address,
       :province
     )
