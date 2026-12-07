@@ -1,0 +1,56 @@
+<main class="store-container">
+  <section class="account-card">
+    <h1>Create Your Account</h1>
+
+    <p>Join Prairie Fashion Boutique and enjoy a personalized shopping experience.</p>
+
+    <% if resource.errors.any? %>
+      <div class="account-errors">
+        <ul>
+          <% resource.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_for(resource, as: :customer,
+                 url: customer_registration_path,
+                 html: { data: { turbo: false } }) do |f| %>
+
+      <div class="account-field">
+        <%= f.label :email %>
+        <%= f.email_field :email,
+            autofocus: true,
+            autocomplete: "email",
+            required: true %>
+      </div>
+
+      <div class="account-field">
+        <%= f.label :password %>
+        <%= f.password_field :password,
+            autocomplete: "new-password",
+            minlength: 6,
+            required: true %>
+        <small>Minimum 6 characters</small>
+      </div>
+
+      <div class="account-field">
+        <%= f.label :password_confirmation %>
+        <%= f.password_field :password_confirmation,
+            autocomplete: "new-password",
+            required: true %>
+      </div>
+
+      <%= f.submit "Create Account", class: "account-button" %>
+
+    <% end %>
+
+    <p>
+      Already have an account?
+      <%= link_to "Log In", new_customer_session_path %>
+    </p>
+
+    <%= link_to "Back to Shop", root_path %>
+  </section>
+</main>

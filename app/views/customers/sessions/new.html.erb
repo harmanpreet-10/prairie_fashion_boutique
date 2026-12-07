@@ -1,0 +1,43 @@
+<main class="store-container">
+  <section class="account-card">
+    <h1>Customer Login</h1>
+
+    <p>Welcome back to Prairie Fashion Boutique.</p>
+
+    <%= form_for(resource, as: :customer,
+                 url: customer_session_path,
+                 html: { data: { turbo: false } }) do |f| %>
+
+      <div class="account-field">
+        <%= f.label :email %>
+        <%= f.email_field :email,
+            autofocus: true,
+            autocomplete: "email",
+            required: true %>
+      </div>
+
+      <div class="account-field">
+        <%= f.label :password %>
+        <%= f.password_field :password,
+            autocomplete: "current-password",
+            required: true %>
+      </div>
+
+      <div class="account-remember">
+        <%= f.check_box :remember_me %>
+        <%= f.label :remember_me %>
+      </div>
+
+      <%= f.submit "Log In", class: "account-button" %>
+
+    <% end %>
+
+    <p>
+      New customer?
+      <%= link_to "Create an Account",
+          new_customer_registration_path %>
+    </p>
+
+    <%= link_to "Back to Shop", root_path %>
+  </section>
+</main>

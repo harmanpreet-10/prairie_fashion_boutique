@@ -1,5 +1,9 @@
-
 Rails.application.routes.draw do
+  devise_for :customers, controllers: {
+    registrations: "customers/registrations",
+    sessions: "customers/sessions"
+  }
+
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
 
@@ -7,6 +11,8 @@ Rails.application.routes.draw do
 
   resources :products, only: [:index, :show]
   resources :categories, only: [:index, :show]
+
+  resource :account, only: [:show, :update]
 
   get "about", to: "pages#about", as: :about
   get "contact", to: "pages#contact", as: :contact
@@ -18,7 +24,7 @@ Rails.application.routes.draw do
     delete "clear", to: "carts#clear"
   end
 
-  resources :orders, only: [:new, :create, :show]
+  resources :orders, only: [:index, :new, :create, :show]
 
   get "checkout", to: "orders#new", as: :checkout
 

@@ -550,4 +550,210 @@ a {
   .information-page-actions {
     padding: 0 25px 30px;
   }
+}// Customer authentication and account pages
+
+.account-card {
+  max-width: 520px;
+  margin: 40px auto 60px;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #eadce3;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(84, 44, 67, 0.09);
+  box-sizing: border-box;
+
+  h1 {
+    color: #542c43;
+    font-size: 30px;
+    text-align: center;
+    margin: 0 0 18px;
+  }
+
+  p {
+    color: #625760;
+    line-height: 1.6;
+    margin: 18px 0;
+    text-align: center;
+  }
+
+  a {
+    color: #542c43;
+    font-weight: 600;
+  }
+}
+
+.account-field {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    color: #542c43;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8c8d1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fffafd;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: 2px solid #b96886;
+      outline-offset: 2px;
+    }
+  }
+
+  small {
+    display: block;
+    margin-top: 6px;
+    color: #6b6067;
+  }
+}
+
+.account-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: #542c43;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #713c5a;
+  }
+}
+
+.account-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.account-errors {
+  padding: 15px;
+  background: #fff0f0;
+  border: 1px solid #d99a9a;
+  color: #922b2b;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.customer-logout-form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.customer-logout-button {
+  background: #542c43;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: #713c5a;
+  }
+}
+
+.site-header .nav-container nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+
+@media (max-width: 650px) {
+  .account-card {
+    margin: 20px auto 35px;
+    padding: 22px;
+
+    h1 {
+      font-size: 25px;
+    }
+  }
+
+  .site-header .nav-container {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+}
+.order-history-card {
+  margin-bottom: 30px;
+
+  h2 {
+    color: #50283d;
+    margin-bottom: 15px;
+  }
+
+  h3 {
+    margin-top: 20px;
+  }
+
+  .invoice-table {
+    width: 100%;
+    margin: 20px 0;
+  }
+
+  .order-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .shop-button {
+    display: inline-block;
+    margin-top: 15px;
+  }
+}.order-invoice {
+  width: 100%;
+  max-width: 850px;
+  margin: 30px auto;
+  box-sizing: border-box;
+  float: none;
+
+  .order-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f3e3eb;
+    }
+  }
+
+  .invoice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+  }
+}
+
+.order-history-card {
+  width: 100%;
+  max-width: 100%;
+  margin: 25px auto;
+  box-sizing: border-box;
+  float: none;
 }
